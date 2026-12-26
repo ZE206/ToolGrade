@@ -1,0 +1,4 @@
+# Docs / public MCP endpoints
+langchain-docs,https://docs.langchain.com/mcp
+langchain-ref,https://reference.langchain.com/mcp
+# Add more public remote MCP servers here
