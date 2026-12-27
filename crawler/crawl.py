@@ -28,6 +28,7 @@ async def _collect_all_tools(session: ClientSession) -> list[dict[str, Any]]:
     await session.initialize()
 
     all_tools: list[dict[str, Any]] = []
+    seen_cursors: set[str] = set()
     cursor: str | None = None
 
     while True:
@@ -48,9 +49,11 @@ async def _collect_all_tools(session: ClientSession) -> list[dict[str, Any]]:
         )
         if not cursor:
             break
+        if cursor in seen_cursors:
+            raise ManifestFetchError(f"Pagination cycle detected on cursor={cursor!r}")
+        seen_cursors.add(cursor)
 
     return all_tools
-
 
 async def _fetch_with_streamable_http(url: str, timeout: float) -> list[dict[str, Any]]:
     async def _run() -> list[dict[str, Any]]:
@@ -187,7 +190,6 @@ def load_seeds_url(path: str = "crawler.txt") -> list[tuple[str, str]]:
         slug, url = [part.strip() for part in line.split(",", 1)]
         seeds.append((slug, url))
     return seeds
-
 
 if __name__ == "__main__":
 
