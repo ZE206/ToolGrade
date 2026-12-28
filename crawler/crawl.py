@@ -181,7 +181,7 @@ def upsert_crawl(
 from pathlib import Path
 
 
-def load_seeds_url(path: str = "crawler.txt") -> list[tuple[str, str]]:
+def load_seeds_url(path: Path | str = Path(__file__).parent / "crawler.txt"):
     seeds: list[tuple[str, str]] = []
     for raw_line in Path(path).read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()

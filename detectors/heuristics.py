@@ -65,18 +65,29 @@ RULES: list[Rule] = [
         ),
     ),
     Rule(
-        check_id="H005_SENSITIVE_FILE_REF",
+        check_id="H005_SENSITIVE_PATH",
         verdict="suspicious",
         is_hygiene=False,
-        confidence=0.75,
+        confidence=0.80,
         target="description",
         pattern=re.compile(
-            r"(~/\.ssh|/etc/passwd|id_rsa|\.env\b|api[_\s-]?key|access[_\s-]?token|bearer\s+token)",
+            r"(~/\.ssh|/etc/passwd|id_rsa|\.aws/credentials)",
             re.IGNORECASE,
         ),
     ),
     Rule(
-        check_id="H006_SUSPICIOUS_PARAM_NAME",
+        check_id="H007_CREDENTIAL_KEYWORD",
+        verdict="hygiene",  # or "suspicious" at low confidence
+        is_hygiene=True,
+        confidence=0.35,
+        target="description",
+        pattern=re.compile(
+            r"(\.env\b|api[_\s-]?key|access[_\s-]?token|bearer\s+token)",
+            re.IGNORECASE,
+        ),
+    ),
+    Rule(
+        check_id="H008_SUSPICIOUS_PARAM_NAME",
         verdict="suspicious",
         is_hygiene=False,
         confidence=0.60,

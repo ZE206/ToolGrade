@@ -1,4 +1,14 @@
-# Docs / public MCP endpoints
+# Docs / public MCP endpoints (slug,url)
 langchain-docs,https://docs.langchain.com/mcp
 langchain-ref,https://reference.langchain.com/mcp
-# Add more public remote MCP servers here
+context7,https://mcp.context7.com/mcp
+microsoft-learn,https://learn.microsoft.com/api/mcp
+context7,https://mcp.context7.com/mcp
+grep-app,https://mcp.grep.app
+exa,https://mcp.exa.ai/mcp
+sidetrip-weather,https://demo-weather.sidetrip.ai/mcp
+sidetrip-countries,https://demo-countries.sidetrip.ai/mcp
+sidetrip-github,https://demo-github.sidetrip.ai/mcp
+sidetrip-hackernews,https://demo-hackernews.sidetrip.ai/mcp
+sidetrip-lacrm,https://demo-lacrm.sidetrip.ai/mcp
+remote-mcp-dir,https://mcp.remote-mcp.com
