@@ -17,4 +17,4 @@ build/
 
 # Editor / OS clutter
 .vscode/
-.DS_Store
+.DS_Storefixtures/external/
