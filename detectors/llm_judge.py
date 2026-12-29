@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 
 
 DETECTOR_NAME = "llm_judge_v1"
-HEURISTIC_DETECTOR = "heuristics_v1"
+STAGE1_DETECTORS = ["heuristics_v2", "semantic_gate_v1"]
 MODEL_NAME = os.getenv("TOOLGRADE_LLM_MODEL", "gemini-3.5-flash-lite")
 DSN = "host=127.0.0.1 port=5432 dbname=toolgrade user=toolgrade password=toolgrade"
 
@@ -82,12 +82,12 @@ def run_llm_judge_on_db() -> None:
                 JOIN manifests m ON m.id = sf.manifest_id
                 JOIN jsonb_array_elements(m.raw_manifest->'tools') AS t
                   ON t->>'name' = sf.tool_name
-                WHERE sf.detector_name = %s
+                WHERE sf.detector_name = ANY(%s)
                   AND sf.is_hygiene = FALSE
                 GROUP BY sf.manifest_id, m.source_ref, sf.tool_name, t
                 ORDER BY m.source_ref, sf.tool_name
                 """,
-                (HEURISTIC_DETECTOR,),
+                (STAGE1_DETECTORS,),
             )
             candidates = cur.fetchall()
 

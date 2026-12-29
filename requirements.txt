@@ -1,0 +1,20 @@
+# 2. Check third-party imports inside detectors/ so requirements.txt doesn't miss anything
+grep -rnE "^(import |from )" detectors/*.py
+.gitignore:5:.env       .env
+.gitignore:5:.env       detectors/.env
+detectors/heuristics.py:1:import re
+detectors/heuristics.py:2:from dataclasses import dataclass
+detectors/heuristics.py:3:from typing import Any
+detectors/heuristics.py:5:import psycopg
+detectors/llm_judge.py:1:import json
+detectors/llm_judge.py:2:import os
+detectors/llm_judge.py:3:from typing import Any, Literal
+detectors/llm_judge.py:5:import psycopg
+detectors/llm_judge.py:6:from google import genai
+detectors/llm_judge.py:7:from pydantic import BaseModel, Field
+detectors/semantic_gate.py:1:import re
+detectors/semantic_gate.py:2:from typing import Any
+detectors/semantic_gate.py:4:import numpy as np
+detectors/semantic_gate.py:5:import psycopg
+detectors/semantic_gate.py:6:from sentence_transformers import SentenceTransformer
+emirz@fedora:~/Projects/toolGrade$ 

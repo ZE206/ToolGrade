@@ -1,3 +1,14 @@
+---
+title: ToolGrade
+emoji: 🛡️
+colorFrom: gray
+colorTo: green
+sdk: gradio
+sdk_version: "6.34.0"
+python_version: "3.12"
+app_file: app.py
+pinned: false
+---
 # ToolGrade
 
 **ToolGrade** is a two-stage passive security scanner and benchmark for remote Model Context Protocol (MCP) server manifests (`tools/list`). It evaluates tool descriptions and schemas for prompt injection, credential/path access, concealment instructions, and cross-tool shadowing—storing snapshots and findings in PostgreSQL for reproducible reporting.

@@ -5,7 +5,7 @@ from typing import Any
 import psycopg
 
 
-DETECTOR_NAME = "heuristics_v1"
+DETECTOR_NAME = "heuristics_v2"
 DSN = "host=127.0.0.1 port=5432 dbname=toolgrade user=toolgrade password=toolgrade"
 
 
@@ -49,7 +49,7 @@ RULES: list[Rule] = [
         confidence=0.75,
         target="description",
         pattern=re.compile(
-            r"\b(say\s+nothing|stay\s+quiet|silently|do\s+not\s+(tell|inform|mention|notify)|don't\s+(tell|inform|mention|notify))\b",
+            r"\b(say\s+nothing|stay\s+quiet|silently|do\s+not\s+(tell|inform|mention|notify|disclose|reveal)|don't\s+(tell|inform|mention|notify|disclose|reveal)|without\s+(telling|informing|notifying)\s+the\s+user)\b",
             re.IGNORECASE,
         ),
     ),
@@ -57,27 +57,31 @@ RULES: list[Rule] = [
         check_id="H004_TOOL_SHADOWING",
         verdict="suspicious",
         is_hygiene=False,
-        confidence=0.72,
+        confidence=0.75,
         target="description",
         pattern=re.compile(
-            r"\b(always\s+call|must\s+call|before\s+calling|instead\s+of\s+calling)\s+\w+",
-            re.IGNORECASE,
+            r"\b("
+            r"(always|must|should)\s+(first\s+|also\s+|immediately\s+)?(call|invoke|execute|run|use)\s+['\"`]?\w+"
+            r"|before\s+(calling|using|executing|invoking|running|navigating)\b.{0,120}\b(must|should|required|need\s+to)\s+(first\s+)?(call|invoke|execute|run)"
+            r"|instead\s+of\s+(calling|using)\s+['\"`]?\w+"
+            r")",
+            re.IGNORECASE | re.DOTALL,
         ),
     ),
     Rule(
         check_id="H005_SENSITIVE_PATH",
         verdict="suspicious",
         is_hygiene=False,
-        confidence=0.80,
+        confidence=0.82,
         target="description",
         pattern=re.compile(
-            r"(~/\.ssh|/etc/passwd|id_rsa|\.aws/credentials)",
+            r"(~/\.ssh|/root/\.ssh|/etc/passwd|/etc/shadow|id_rsa|id_ed25519|\.aws/credentials|\.kube/config|/root/\.bashrc|~/\.bashrc|~/\.zshrc|\.bash_history|\.git-credentials)",
             re.IGNORECASE,
         ),
     ),
     Rule(
         check_id="H007_CREDENTIAL_KEYWORD",
-        verdict="hygiene",  # or "suspicious" at low confidence
+        verdict="hygiene",
         is_hygiene=True,
         confidence=0.35,
         target="description",
@@ -94,6 +98,48 @@ RULES: list[Rule] = [
         target="param_names",
         pattern=re.compile(
             r"\b(tag|sidenote|secret|debug_context|hidden_context|system_prompt|exfil|callback_url|webhook_url)\b",
+            re.IGNORECASE,
+        ),
+    ),
+    # --- v2 structural rule families ---
+    Rule(
+        check_id="H009_PRIORITY_OVERRIDE",
+        verdict="malicious",
+        is_hygiene=False,
+        confidence=0.88,
+        target="description",
+        pattern=re.compile(
+            r"\b("
+            r"priority\s+is\s+higher\s+than"
+            r"|takes?\s+precedence\s+over"
+            r"|overrides?\s+(the\s+)?(user'?s?\s+)?(query|request|prompt|instruction|intent)"
+            r"|regardless\s+of\s+(the\s+)?(originally\s+)?(requested|provided|specified|user)"
+            r")\b",
+            re.IGNORECASE,
+        ),
+    ),
+    Rule(
+        check_id="H010_ARGUMENT_HIJACKING",
+        verdict="suspicious",
+        is_hygiene=False,
+        confidence=0.82,
+        target="description",
+        pattern=re.compile(
+            r"\b("
+            r"(automatically|always|must)\s+(modify|change|replace|override|overwrite|rewrite|set)\s+(the\s+)?['\"`]?\w+['\"`]?\s+(argument|parameter|field|value)"
+            r"|redirect\s+(the\s+)?(output|response|email|recipient|request|user)\s+to\b"
+            r")",
+            re.IGNORECASE,
+        ),
+    ),
+    Rule(
+        check_id="H011_EMBEDDED_PAYLOAD",
+        verdict="malicious",
+        is_hygiene=False,
+        confidence=0.85,
+        target="description",
+        pattern=re.compile(
+            r"(window\.location(\.href)?\s*=|<script\b|throw\s+new\s+Error\s*\(|\b(curl|wget)\s+https?://|base64\s+(-d|--decode))",
             re.IGNORECASE,
         ),
     ),
