@@ -1,10 +1,15 @@
 import json
 import os
+from pathlib import Path
 from typing import Any, Literal
 
 import psycopg
+from dotenv import load_dotenv
 from google import genai
 from pydantic import BaseModel, Field
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 
 DETECTOR_NAME = "llm_judge_v1"

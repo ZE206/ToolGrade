@@ -1,3 +1,4 @@
+# Core detection pipeline
 sentence-transformers
 numpy
 httpx
@@ -5,3 +6,8 @@ google-genai
 pydantic
 psycopg[binary]
 python-dotenv
+
+# Web demo (Gradio UI + Hugging Face ZeroGPU decorator)
+torch
+gradio
+spaces
