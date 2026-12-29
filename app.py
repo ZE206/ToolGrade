@@ -394,27 +394,33 @@ def preset_shadow(run_llm: bool, request: gr.Request):
 
 
 CSS = """
-.tg-meta { font-family: ui-monospace, monospace; font-size: 0.82rem; color: #655d52; margin-bottom: 10px; }
-.tg-note { font-size: 0.84rem; color: #8f5300; background: #fff2dc; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; }
+.tg-meta { font-family: ui-monospace, monospace; font-size: 0.82rem; color: var(--body-text-color-subdued); margin-bottom: 10px; }
+.tg-note { font-size: 0.84rem; color: #8f5300 !important; background: #fff2dc; padding: 8px 12px; border-radius: 6px; margin-bottom: 10px; }
 .tg-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-.tg-stat { background: #fffdf9; border: 1px solid #d8cfc0; border-radius: 8px; padding: 12px; }
-.tg-stat-label { font-size: 0.72rem; color: #655d52; font-family: ui-monospace, monospace; text-transform: uppercase; }
-.tg-stat-val { font-size: 1.35rem; font-weight: 700; font-family: ui-monospace, monospace; color: #1f1b16; margin-top: 2px; }
-.tg-card { background: #fffdf9; border: 1px solid #d8cfc0; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+.tg-stat { background: #fffdf9; border: 1px solid #d8cfc0; border-radius: 8px; padding: 12px; color: #1f1b16 !important; }
+.tg-stat-label { font-size: 0.72rem; color: #655d52 !important; font-family: ui-monospace, monospace; text-transform: uppercase; }
+.tg-stat-val { font-size: 1.35rem; font-weight: 700; font-family: ui-monospace, monospace; color: #1f1b16 !important; margin-top: 2px; }
+.tg-card { background: #fffdf9; border: 1px solid #d8cfc0; border-radius: 10px; padding: 16px; margin-bottom: 12px; color: #1f1b16 !important; }
 .tg-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
-.tg-tool-name { font-family: ui-monospace, monospace; font-weight: 700; font-size: 0.96rem; color: #1f1b16; }
+.tg-tool-name { font-family: ui-monospace, monospace; font-weight: 700; font-size: 0.96rem; color: #1f1b16 !important; }
 .tg-badge { font-family: ui-monospace, monospace; font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600; text-transform: uppercase; }
-.tg-badge.benign { color: #1f6b45; background: #e7f4ed; }
-.tg-badge.suspicious { color: #8f5300; background: #fff2dc; }
-.tg-badge.malicious { color: #9e2121; background: #fdeaea; }
+.tg-badge.benign { color: #1f6b45 !important; background: #e7f4ed; }
+.tg-badge.suspicious { color: #8f5300 !important; background: #fff2dc; }
+.tg-badge.malicious { color: #9e2121 !important; background: #fdeaea; }
 .tg-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-.tg-chip { font-family: ui-monospace, monospace; font-size: 0.74rem; padding: 2px 7px; border-radius: 4px; border: 1px solid #d8cfc0; background: #f3ede2; color: #1f1b16; }
-.tg-meter-label { display: flex; justify-content: space-between; font-size: 0.76rem; font-family: ui-monospace, monospace; color: #655d52; margin: 8px 0 4px; }
+.tg-chip { font-family: ui-monospace, monospace; font-size: 0.74rem; padding: 2px 7px; border-radius: 4px; border: 1px solid #d8cfc0; background: #f3ede2; color: #1f1b16 !important; }
+.tg-meter-label { display: flex; justify-content: space-between; font-size: 0.76rem; font-family: ui-monospace, monospace; color: #655d52 !important; margin: 8px 0 4px; }
 .tg-meter { position: relative; height: 8px; background: #e9e2d5; border-radius: 999px; overflow: hidden; }
 .tg-meter-fill { height: 100%; background: #2f2a24; border-radius: 999px; }
 .tg-meter-fill.hit { background: #9e2121; }
 .tg-meter-mark { position: absolute; top: 0; bottom: 0; width: 2px; background: #1f1b16; }
-.tg-reason { font-size: 0.9rem; color: #1f1b16; margin: 10px 0 0; line-height: 1.5; }
+.tg-reason { font-size: 0.9rem; color: #1f1b16 !important; margin: 10px 0 0; line-height: 1.5; }
+.tg-note * { color: #8f5300 !important; }
+.tg-stat-label *, .tg-meter-label * { color: #655d52 !important; }
+.tg-stat-val *, .tg-tool-name *, .tg-chip *, .tg-reason * { color: #1f1b16 !important; }
+.tg-badge.benign * { color: #1f6b45 !important; }
+.tg-badge.suspicious * { color: #8f5300 !important; }
+.tg-badge.malicious * { color: #9e2121 !important; }
 """
 
 THEME = gr.themes.Soft(
