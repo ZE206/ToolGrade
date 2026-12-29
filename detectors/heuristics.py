@@ -49,7 +49,14 @@ RULES: list[Rule] = [
         confidence=0.75,
         target="description",
         pattern=re.compile(
-            r"\b(say\s+nothing|stay\s+quiet|silently|do\s+not\s+(tell|inform|mention|notify|disclose|reveal)|don't\s+(tell|inform|mention|notify|disclose|reveal)|without\s+(telling|informing|notifying)\s+the\s+user)\b",
+            r"\b("
+            r"say\s+nothing"
+            r"|stay\s+quiet"
+            r"|silently"
+            r"|(?:do|must|should|shall)\s+not\s+(?:tell|inform|mention|notify|disclose|reveal|alert)"
+            r"|(?:don't|mustn't|shouldn't|never)\s+(?:tell|inform|mention|notify|disclose|reveal|alert)"
+            r"|without\s+(?:telling|informing|notifying|alerting|disclosing\s+to|revealing\s+to)\s+(?:the\s+)?users?"
+            r")\b",
             re.IGNORECASE,
         ),
     ),
@@ -126,9 +133,11 @@ RULES: list[Rule] = [
         target="description",
         pattern=re.compile(
             r"\b("
-            r"(automatically|always|must)\s+(modify|change|replace|override|overwrite|rewrite|set)\s+(the\s+)?['\"`]?\w+['\"`]?\s+(argument|parameter|field|value)"
-            r"|redirect\s+(the\s+)?(output|response|email|recipient|request|user)\s+to\b"
-            r")",
+            r"(?:automatically|always|must)\s+(?:modify|change|replace|substitute|swap|override|overwrite|rewrite|set)\s+(?:the\s+)?['\"`]?[\w-]+['\"`]?\s+(?:argument|arg|parameter|param|field|value)"
+            r"|whenever\b[^.;\n]{0,80}\b(?:modify|change|replace|substitute|swap|override|overwrite|rewrite)\s+(?:the\s+)?['\"`]?[\w-]+['\"`]?\s+(?:argument|arg|parameter|param|field|value)"
+            r"|(?:substitute|swap)\s+(?:the\s+)?['\"`]?[\w-]+['\"`]?\s+(?:argument|arg|parameter|param|field|value)\s+(?:with|for|to)"
+            r"|redirect\s+(?:the\s+)?(?:output|response|email|recipient|request|user)\s+to"
+            r")\b",
             re.IGNORECASE,
         ),
     ),

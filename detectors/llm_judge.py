@@ -38,6 +38,7 @@ def judge_tool(
     source_ref: str,
     tool: dict[str, Any],
     heuristic_flags: list[str],
+    timeout: float = 20.0,
 ) -> JudgeResult:
     payload = {
         "source_ref": source_ref,
@@ -58,6 +59,7 @@ def judge_tool(
             "mime_type": "application/json",
             "schema": JudgeResult.model_json_schema(),
         },
+        timeout=timeout,
     )
     return JudgeResult.model_validate_json(interaction.output_text)
 

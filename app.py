@@ -858,6 +858,16 @@ button.tg-example-btn:hover {
   background: var(--tg-teal-soft) !important;
 }
 .tg-example-btn * { color: inherit !important; }
+.tg-example-btn.tg-example-active,
+button.tg-example-btn.tg-example-active,
+.tg-example-btn.tg-example-active:hover,
+button.tg-example-btn.tg-example-active:hover {
+  background: var(--tg-teal) !important;
+  border-color: var(--tg-teal-dark) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(15, 107, 92, 0.28) !important;
+}
+.tg-example-btn.tg-example-active * { color: #ffffff !important; }
 
 /* ---------- Placeholder ---------- */
 .tg-placeholder {
@@ -1188,6 +1198,73 @@ THEME = gr.themes.Soft(
     font_mono=gr.themes.GoogleFont("IBM Plex Mono"),
 )
 
+PRESET_JS = """
+() => {
+  const ACTIVE = "tg-example-active";
+  const IDS = ["tg-example-context7", "tg-example-exfil", "tg-example-shadow"];
+  let activeId = null;
+
+  const refresh = () => {
+    for (const id of IDS) {
+      const btn = document.getElementById(id);
+      if (!btn) continue;
+      const on = id === activeId;
+      if (on && !btn.classList.contains(ACTIVE)) btn.classList.add(ACTIVE);
+      if (!on && btn.classList.contains(ACTIVE)) btn.classList.remove(ACTIVE);
+      const pressed = on ? "true" : "false";
+      if (btn.getAttribute("aria-pressed") !== pressed) {
+        btn.setAttribute("aria-pressed", pressed);
+      }
+    }
+  };
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    const btn = target && target.closest
+      ? target.closest(IDS.map((id) => "#" + id).join(","))
+      : null;
+    if (!btn) return;
+    activeId = btn.id;
+    refresh();
+  }, true);
+
+  const isInInput = (target) => {
+    if (!target || !target.closest) return false;
+    return !!(target.closest("#tg-url-input") || target.closest("#tg-json-input"));
+  };
+
+  // Clear the highlight only on real user edits inside either input box.
+  const clearOnEdit = (event) => {
+    if (!event.isTrusted) return;
+    if (!isInInput(event.target)) return;
+    if (activeId === null) return;
+    activeId = null;
+    refresh();
+  };
+  document.addEventListener("input", clearOnEdit, true);
+  document.addEventListener("beforeinput", clearOnEdit, true);
+
+  // Gradio can rewrite button class attributes after an event completes;
+  // re-apply the active highlight whenever that happens.
+  let scheduled = false;
+  const scheduleRefresh = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
+      refresh();
+    });
+  };
+  new MutationObserver(scheduleRefresh).observe(document.body, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["class"],
+    childList: true,
+  });
+  setInterval(refresh, 500);
+}
+"""
+
 with gr.Blocks(title="ToolGrade — MCP Security Scanner") as demo:
     with gr.Column(elem_classes=["tg-wrap"]):
         gr.HTML(HEADER_HTML)
@@ -1202,6 +1279,7 @@ with gr.Blocks(title="ToolGrade — MCP Security Scanner") as demo:
                         lines=1,
                         max_lines=1,
                         container=False,
+                        elem_id="tg-url-input",
                         elem_classes=["tg-input"],
                     )
                     scan_url_btn = gr.Button(
@@ -1217,6 +1295,7 @@ with gr.Blocks(title="ToolGrade — MCP Security Scanner") as demo:
                         language="json",
                         value="",
                         lines=10,
+                        elem_id="tg-json-input",
                         elem_classes=["tg-code"],
                     )
                     scan_json_btn = gr.Button(
@@ -1239,16 +1318,19 @@ with gr.Blocks(title="ToolGrade — MCP Security Scanner") as demo:
                 btn_context7 = gr.Button(
                     "Clean live server",
                     size="sm",
+                    elem_id="tg-example-context7",
                     elem_classes=["tg-example-btn"],
                 )
                 btn_exfil = gr.Button(
                     "SSH exfil payload",
                     size="sm",
+                    elem_id="tg-example-exfil",
                     elem_classes=["tg-example-btn"],
                 )
                 btn_shadow = gr.Button(
                     "Parameter hijack",
                     size="sm",
+                    elem_id="tg-example-shadow",
                     elem_classes=["tg-example-btn"],
                 )
 
@@ -1287,4 +1369,4 @@ with gr.Blocks(title="ToolGrade — MCP Security Scanner") as demo:
 
 if __name__ == "__main__":
     # In Gradio 6.x, theme and css belong on launch(), not gr.Blocks().
-    demo.launch(theme=THEME, css=CSS)
+    demo.launch(theme=THEME, css=CSS, js=PRESET_JS)
