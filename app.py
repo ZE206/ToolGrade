@@ -1202,7 +1202,20 @@ PRESET_JS = """
 () => {
   const ACTIVE = "tg-example-active";
   const IDS = ["tg-example-context7", "tg-example-exfil", "tg-example-shadow"];
+  const ACTIVE_STYLES = {
+    "background-color": "#0f6b5c",
+    "border-color": "#0a4d42",
+    "color": "#ffffff",
+    "box-shadow": "0 4px 14px rgba(15, 107, 92, 0.28)",
+  };
   let activeId = null;
+
+  const applyStyles = (btn, on) => {
+    for (const [prop, value] of Object.entries(ACTIVE_STYLES)) {
+      if (on) btn.style.setProperty(prop, value, "important");
+      else btn.style.removeProperty(prop);
+    }
+  };
 
   const refresh = () => {
     for (const id of IDS) {
@@ -1211,6 +1224,7 @@ PRESET_JS = """
       const on = id === activeId;
       if (on && !btn.classList.contains(ACTIVE)) btn.classList.add(ACTIVE);
       if (!on && btn.classList.contains(ACTIVE)) btn.classList.remove(ACTIVE);
+      applyStyles(btn, on);
       const pressed = on ? "true" : "false";
       if (btn.getAttribute("aria-pressed") !== pressed) {
         btn.setAttribute("aria-pressed", pressed);
